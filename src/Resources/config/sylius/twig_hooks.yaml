@@ -14,17 +14,14 @@ sylius_twig_hooks:
             content:
                 template: '@MonsieurBizSyliusCmsPagePlugin/shop/page/index/content.html.twig'
                 priority: 0
-        
+
         # Create page
         'sylius_admin.page.create.content.header.title_block.actions':
             preview:
                 template: '@MonsieurBizSyliusCmsPagePlugin/admin/page/update/content/header/title_block/actions/preview.html.twig'
                 priority: -100
-                configuration: 
+                configuration:
                     tooltip: 'monsieurbiz_cms_page.ui.preview_create_action_tooltip'
-            show_in_shop:
-                template: '@MonsieurBizSyliusCmsPagePlugin/admin/page/update/content/header/title_block/actions/show_in_shop.html.twig'
-                priority: -200
 
         'sylius_admin.page.create.content':
             form:
@@ -78,7 +75,7 @@ sylius_twig_hooks:
             preview:
                 template: '@MonsieurBizSyliusCmsPagePlugin/admin/page/update/content/header/title_block/actions/preview.html.twig'
                 priority: -100
-                configuration: 
+                configuration:
                     tooltip: 'monsieurbiz_cms_page.ui.preview_update_action_tooltip'
             show_in_shop:
                 template: '@MonsieurBizSyliusCmsPagePlugin/admin/page/update/content/header/title_block/actions/show_in_shop.html.twig'
