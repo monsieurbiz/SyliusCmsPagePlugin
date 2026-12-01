@@ -2,7 +2,7 @@
 {% set enabledChannels = resource.channels|filter(channel => channel.enabled == true) %}
 
 {% if sylius_bundle_loaded_checker('SyliusShopBundle') %}
-    {% if not resource.enabled or not resource.isPublished(date()) or enabledChannels|length < 1 %}
+    {% if not resource.enabled or not resource.isPublished(date()) or enabledChannels|length < 1 or resource.slug is empty %}
         <a class="btn btn-outline-info"
             tabindex="-1"
             aria-disabled="true"
@@ -44,14 +44,16 @@
                     {% for locale in channel.locales %}
                         {% set localeCode = locale.code %}
                         {% set translationResource = resource.getTranslation(localeCode)|default(resource) %}
-                        {% set url = channel.hostname is not null ? 'http://' ~ channel.hostname ~ path('monsieurbiz_cms_page_show', {'slug': translationResource.slug, '_locale': localeCode}) : url('monsieurbiz_cms_page_show', {'slug': translationResource.slug, '_locale': localeCode}) %}
-                        <li>
-                            <a class="dropdown-item" href="{{ url|raw }}"  target="_blank">
-                                {{ ux_icon('tabler:chevron-right') }}
-                                {{ 'monsieurbiz_cms_page.ui.show_in'|trans }}
-                                {{ channel.name }} ({{ channel.code }}) ({{ localeCode }})
-                            </a>
-                        </li>
+                        {% if translationResource.slug is not empty %}
+                            {% set url = channel.hostname is not null ? 'http://' ~ channel.hostname ~ path('monsieurbiz_cms_page_show', {'slug': translationResource.slug, '_locale': localeCode}) : url('monsieurbiz_cms_page_show', {'slug': translationResource.slug, '_locale': localeCode}) %}
+                            <li>
+                                <a class="dropdown-item" href="{{ url|raw }}"  target="_blank">
+                                    {{ ux_icon('tabler:chevron-right') }}
+                                    {{ 'monsieurbiz_cms_page.ui.show_in'|trans }}
+                                    {{ channel.name }} ({{ channel.code }}) ({{ localeCode }})
+                                </a>
+                            </li>
+                        {% endif %}
                     {% endfor %}
                 {% endfor %}
             </ul>
